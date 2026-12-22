@@ -1,0 +1,44 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Job proposals</title>
+</head>
+<body>
+    <h1>Proposals for {{ job.title }}</h1>
+
+    {% for message in messages %}
+        <p>{{ message }}</p>
+    {% endfor %}
+
+    {% for proposal in proposals %}
+        <article>
+            <h2>{{ proposal.freelancer.username }}</h2>
+            <p>Proposed price: {{ proposal.proposed_price }}</p>
+            <div>{{ proposal.cover_letter|linebreaks }}</div>
+            <p>Submitted: {{ proposal.created_at }}</p>
+
+            <p>Proposal status: {{ proposal.get_status_display }}</p>
+
+            {% if job.status == "open" and proposal.status == "pending" %}
+                <form
+                    method="post"
+                    action="{% url 'jobs:proposal_accept' pk=job.pk proposal_pk=proposal.pk %}"
+                >
+                    {% csrf_token %}
+                    <button type="submit">Accept proposal</button>
+                </form>
+            {% endif %}
+
+        </article>
+        <hr>
+    {% empty %}
+        <p>No proposals yet.</p>
+    {% endfor %}
+
+    <a href="{% url 'jobs:my_jobs' %}">Back to my jobs</a>
+</body>
+</html>

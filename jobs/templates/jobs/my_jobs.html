@@ -1,0 +1,47 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My jobs</title>
+</head>
+<body>
+    <h1>
+        <p>My jobs</p>
+
+        {% for message in messages %}
+            <h3 color="red">{{ message }} </h3>
+        {% endfor %}
+    </h1>
+
+    <a href="{% url 'jobs:job_create' %}">Create a job</a>
+    <p></p>
+    <a href="{% url 'jobs:job_list' %}">Browse open jobs</a>
+
+    {% for job in jobs %}
+        <article>
+            <h2>{{ job.title }}</h2>
+            <p>Status: {{ job.get_status_display }}</p>
+            <p>Budget: {{ job.budget|default_if_none:"Not set" }}</p>
+            {% if job.status == "draft" %}
+                <form method="post" action="{% url 'jobs:job_publish' pk=job.pk %}">
+                    {% csrf_token %}
+                    <button type="submit">Publish</button>
+                </form>
+
+                <a href="{% url 'jobs:job_edit' pk=job.pk %}">
+                    Edit draft
+                </a>
+            {% endif %}
+            
+            <a href="{% url 'jobs:job_proposals' pk=job.pk %}">
+                View proposals
+            </a>
+
+        </article>
+    {% empty %}
+        <p>You haven't created any jobs yet.</p>
+    {% endfor %}
+</body>
+</html>

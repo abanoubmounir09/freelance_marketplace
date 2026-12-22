@@ -1,0 +1,11 @@
+
+
+<h1>{{ order.proposal.job.title }}</h1>
+
+<p>Order #{{ order.pk }}</p>
+<p>Client: {{ order.proposal.job.client.username }}</p>
+<p>Freelancer: {{ order.proposal.freelancer.username }}</p>
+<p>Agreed price: {{ order.agreed_price }}</p>
+<p>Status: {{ order.get_status_display }}</p>
+
+<a href="{% url 'jobs:my_orders' %}">Back to my orders</a>

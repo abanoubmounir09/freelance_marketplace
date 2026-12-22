@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Open jobs</title>
+</head>
+<body>
+    <h1>Open jobs</h1>
+
+    {% if user.is_authenticated %}
+    <p>
+        Welcome, {{ user.username }}
+        — {{ user.get_role_display }}
+    </p>
+
+    <p>
+        <a href="{% url 'jobs:my_orders' %}">My orders</a>
+        
+        {% if user.role == "client" %}
+             <a href="{% url  'jobs:my_jobs' %}">My jobs</a>
+        {% endif %}
+
+        {% if user.is_authenticated and user.role == "freelancer" %}
+            <a href="{% url 'jobs:my_proposals' %}">
+                My proposals
+            </a>
+        {% endif %}
+
+    </p>
+        <form method="post" action="{% url 'accounts:logout' %}">
+            {% csrf_token %}
+            <button type="submit">Log out</button>
+        </form>
+    {% else %}
+        <a href="{% url 'accounts:login' %}">Log in</a>
+    {% endif %}
+
+    {% for job in jobs %}
+        <article>
+            <h2>
+                <a href="{% url 'jobs:job_detail' pk=job.pk %}">
+                    {{ job.title }}
+                </a>
+            </h2>
+            <p>{{ job.description }}</p>
+            <p>Budget: {{ job.budget }}</p>
+        </article>
+    {% empty %}
+        <p>No open jobs yet.</p>
+    {% endfor %}
+</body>
+</html>
+
+

@@ -1,0 +1,17 @@
+
+
+<h1>My orders</h1>
+
+{% for order in orders %}
+    <article>
+        <h2>{{ order.proposal.job.title }}</h2>
+        <p>Agreed price: {{ order.agreed_price }}</p>
+        <p>Status: {{ order.get_status_display }}</p>
+
+        <a href="{% url 'jobs:order_detail' pk=order.pk %}">View order</a>
+    </article>
+{% empty %}
+    <p>You have no orders yet.</p>
+{% endfor %}
+
+<a href="{% url 'jobs:job_list' %}">Back to jobs</a>

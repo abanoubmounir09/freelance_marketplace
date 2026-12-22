@@ -1,0 +1,23 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Apply to job</title>
+</head>
+<body>
+    <h1>Apply to {{ job.title }}</h1>
+    <p>Client's budget: {{ job.budget }}</p>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit">Submit proposal</button>
+    </form>
+
+    <a href="{% url 'jobs:job_detail' pk=job.pk %}">
+        Back to job
+    </a>
+</body>
+</html>

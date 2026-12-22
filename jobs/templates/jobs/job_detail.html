@@ -1,0 +1,31 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ job.title }}</title>
+</head>
+<body>
+    <a href="{% url 'jobs:job_list' %}">Back to jobs</a>
+
+    <h1>{{ job.title }}</h1>
+    <p>{{ job.description }}</p>
+    <p>Budget: {{ job.budget }}</p>
+    <p>Status: {{ job.get_status_display }}</p>
+
+    {% if user.is_authenticated %}
+    {% if user.role == "freelancer" %}
+        <a href="{% url 'jobs:proposal_create' pk=job.pk %}">
+            Apply to this job
+        </a>
+    {% endif %}
+    {% else %}
+        <a href="{% url 'accounts:login' %}">Log in to apply</a>
+    {% endif %}
+
+
+    {% for message in messages %}
+        <p>{{ message }}</p>
+    {% endfor %}
+</body>
+</html>

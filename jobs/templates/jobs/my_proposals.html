@@ -1,0 +1,44 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My proposals</title>
+</head>
+<body>
+    <h1>My proposals</h1>
+
+    {% for proposal in proposals %}
+        <article>
+            <h2>{{ proposal.job.title }}</h2>
+
+            
+
+            <p>
+                Job status:
+                {{ proposal.job.get_status_display }}
+            </p>
+
+            <p>Your price: {{ proposal.proposed_price }}</p>
+
+            <div>{{ proposal.cover_letter|linebreaks }}</div>
+
+            <p>Submitted: {{ proposal.created_at }}</p>
+
+            <p>Proposal status: {{ proposal.get_status_display }}</p>
+
+            {% if proposal.job.status == "open" %}
+                <a href="{% url 'jobs:job_detail' pk=proposal.job_id %}">
+                    View job
+                </a>
+            {% endif %}
+        </article>
+        <hr>
+    {% empty %}
+        <p>You have not submitted any proposals yet.</p>
+    {% endfor %}
+
+    <a href="{% url 'jobs:job_list' %}">Browse jobs</a>
+</body>
+</html>
