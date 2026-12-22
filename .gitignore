@@ -1,7 +1,6 @@
 .venv/
- __pycache__/,
-*.pyc,
-.env 
+__pycache__/
+*.pyc
+.env
 ref.md
-node_modules/
 Freelance_Marketplace_Roadmap.docx
